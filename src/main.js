@@ -20,19 +20,19 @@ const server = new Server(
   }
 );
 
-// Definir las herramientas disponibles
+// Define available tools
 server.setRequestHandler(ListToolsRequestSchema, async () => {
   return {
     tools: [
       {
         name: "search_magnolia_docs",
-        description: "Busca en la documentación oficial de Magnolia CMS",
+        description: "Search the official Magnolia CMS documentation",
         inputSchema: {
           type: "object",
           properties: {
             query: {
               type: "string",
-              description: "Término de búsqueda",
+              description: "Search term",
             },
           },
           required: ["query"],
@@ -42,13 +42,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
   };
 });
 
-// Manejar las llamadas a las herramientas
+// Handle tool calls
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   if (request.params.name === "search_magnolia_docs") {
     const query = request.params.arguments.query;
 
     try {
-      // URL de búsqueda de Magnolia (ajusta según la estructura real)
+      // Magnolia search URL (adjust according to actual structure)
       const searchUrl = `https://docs.magnolia-cms.com/search?q=${encodeURIComponent(
         query
       )}`;
@@ -57,11 +57,11 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       const html = await response.text();
       const $ = cheerio.load(html);
 
-      // Extraer resultados (ajusta los selectores según el HTML real)
+      // Extract results (adjust selectors according to actual HTML)
       const results = [];
       $(".search-result").each((i, elem) => {
         if (i < 5) {
-          // Limitar a 5 resultados
+          // Limit to 5 results
           results.push({
             title: $(elem).find(".title").text().trim(),
             url: $(elem).find("a").attr("href"),
@@ -83,7 +83,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         content: [
           {
             type: "text",
-            text: `Error al buscar: ${error.message}`,
+            text: `Search error: ${error.message}`,
           },
         ],
         isError: true,
@@ -91,14 +91,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
   }
 
-  throw new Error("Herramienta no encontrada");
+  throw new Error("Tool not found");
 });
 
-// Iniciar el servidor
+// Start the server
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("Magnolia CMS MCP Server ejecutándose en stdio");
+  console.error("Magnolia CMS MCP Server running on stdio");
 }
 
 main().catch(console.error);

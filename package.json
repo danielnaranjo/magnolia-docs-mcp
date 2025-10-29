@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "magnolia-docs-mcp": "./main.js"
+    "magnolia-docs-mcp": "./src/main.js"
   },
-  "main": "main.js",
+  "main": "src/main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

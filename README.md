@@ -28,7 +28,7 @@ npm install
 This server is designed to run as an MCP server using the stdio transport. You can test it directly:
 
 ```bash
-node main.js
+node src/main.js
 ```
 
 ### With MCP-Compatible Clients
@@ -44,7 +44,7 @@ Add the following to your MCP configuration file (usually `~/.config/claude-desk
   "mcpServers": {
     "magnolia-docs": {
       "command": "node",
-      "args": ["/path/to/your/project/main.js"],
+      "args": ["/path/to/your/project/src/main.js"],
       "cwd": "/path/to/your/project"
     }
   }
@@ -84,7 +84,7 @@ Searches the official Magnolia CMS documentation for the given query.
 
 ```
 magnolia-docs-mcp/
-├── main.js          # Main MCP server implementation
+├── src/main.js          # Main MCP server implementation
 ├── package.json      # Project dependencies and metadata
 └── README.md         # This file
 ```
@@ -119,7 +119,7 @@ To add new tools:
 You can test the server by running it directly and sending MCP requests via stdio:
 
 ```bash
-node main.js
+node src/main.js
 ```
 
 Then send JSON-RPC requests according to the MCP specification.
